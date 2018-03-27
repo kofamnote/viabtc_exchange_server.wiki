@@ -72,20 +72,14 @@ The API is based on [JSON RPC](http://www.jsonrpc.org/specification_v1) of Webso
 1. interval: interval, Integer
 
 * result:
+        
+`    
+    "result": [
 
-
-``
- 1ㅂㅈㅍㅂ
- 2ㅈㅍㅂㅈㅍ
-``
-ㅈㄼㅈㄹ
-
-`
-
-
-\"result\": [
     [
+
         1492358400, time
+
         "7000.00",  open
 
         "8000.0",   close
@@ -103,12 +97,12 @@ The API is based on [JSON RPC](http://www.jsonrpc.org/specification_v1) of Webso
     ]
 
     ...
-]
-`
 
+]    ` 
+   
 **Market subscription**
 
-* method: `kline.subscrib`e
+* method: `kline.subscribe`
 * params:
 1. market
 1. interval
