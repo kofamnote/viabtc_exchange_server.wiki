@@ -60,3 +60,59 @@ The API is based on [JSON RPC](http://www.jsonrpc.org/specification_v1) of Webso
 1. access_id: String
 1. authorization: String, sign data
 1. tonce: timestamp，for milliseconds spent from Unix epoch to current time，and error between tonce and server time can not exceed plus or minus 60s
+
+## Market API
+**Market inquiry**
+
+* method: `kline.query`
+* params:
+1. market: market name
+1. start: start time，Integer
+1. end: end time, Integer
+1. interval: interval, Integer
+
+* result:
+"result": [
+    [
+        1492358400, time
+        "7000.00",  open
+        "8000.0",   close
+        "8100.00",  highest
+        "6800.00",  lowest
+        "1000.00"   volume
+        "123456.00" amount
+        "BTCCNY"    market name
+    ]
+    ...
+]
+
+
+**Market subscription**
+
+* method: `kline.subscrib`e
+* params:
+1. market
+1. interval
+
+**Market notification**
+
+* method: `kline.update`
+* params:
+[
+    [
+        1492358400, time
+        "7000.00",  open
+        "8000.0",   close
+        "8100.00",  highest
+        "6800.00",  lowest
+        "1000.00"   volume
+        "123456.00" amount
+        "BTCCNY"    market name
+    ]
+    ...
+]
+
+**Cancel subscription**
+
+* method: `kline.unsubscribe`
+* params: none
