@@ -72,20 +72,39 @@ The API is based on [JSON RPC](http://www.jsonrpc.org/specification_v1) of Webso
 1. interval: interval, Integer
 
 * result:
-"result": [
+
+
+``
+ 1ㅂㅈㅍㅂ
+ 2ㅈㅍㅂㅈㅍ
+``
+ㅈㄼㅈㄹ
+
+`
+
+
+\"result\": [
     [
         1492358400, time
         "7000.00",  open
+
         "8000.0",   close
+
         "8100.00",  highest
+
         "6800.00",  lowest
+
         "1000.00"   volume
+
         "123456.00" amount
+
         "BTCCNY"    market name
+
     ]
+
     ...
 ]
-
+`
 
 **Market subscription**
 
