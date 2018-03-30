@@ -9,11 +9,8 @@ API는 웹 소켓 프로토콜의 [JSON RPC]를 기반으로 합니다. 반복�
 **요청**
 
 * method: method，String
-* 메소드: method，String
 * params: parameters，Array
-* params: 매개 변수，배열
 * id: Request id, Integer
-* id: 요청 id, 정수
 
 **Response**
 * result: Json object，null for failure
