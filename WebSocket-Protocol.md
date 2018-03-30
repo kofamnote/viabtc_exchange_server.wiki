@@ -5,10 +5,15 @@ The API is based on [JSON RPC](http://json-rpc.org/wiki/specification) of Websoc
 API는 웹 소켓 프로토콜의 [JSON RPC]를 기반으로 합니다. 반복되는 subscription은 동일한 데이터 형식에 의해 취소됩니다.
 
 **Request**
+
 **요청**
+
 * method: method，String
+* 메소드: method，String
 * params: parameters，Array
+* params: 매개 변수，배열
 * id: Request id, Integer
+* id: 요청 id, 정수
 
 **Response**
 * result: Json object，null for failure
