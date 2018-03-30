@@ -1,5 +1,6 @@
 ## API protocol
 The API is based on HTTP protocol [JSON RPC](http://json-rpc.org/), whose request method must be POST. Its URL is：/ and the Content-Type is：application/json
+API는 HTTP프로토콜[JSON RPC]을 기반으로 하며 요청 메소드는 POST여야 합니다. 그 URL은 :/ 이고, Content-Type은 :application/json입니다. 
 
 **Request**
 * method: method，String
