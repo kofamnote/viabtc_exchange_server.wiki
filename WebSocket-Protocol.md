@@ -2,6 +2,8 @@
 
 The API is based on [JSON RPC](http://json-rpc.org/wiki/specification) of Websocket protocol. Repeated subscription will be cancelled for the same data type.
 
+API는 웹 소켓 프로토콜의 [JSON RPC]를 기반으로 합니다. 반복되는 subscription은 동일한 데이터 형식에 의해 취소됩니다.
+
 **Request**
 * method: method，String
 * params: parameters，Array
