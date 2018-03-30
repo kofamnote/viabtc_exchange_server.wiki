@@ -1,12 +1,15 @@
-## API protocol
+## API protocol(통신규약)
 The API is based on HTTP protocol [JSON RPC](http://json-rpc.org/), whose request method must be POST. Its URL is：/ and the Content-Type is：application/json
 
-**Request**
+API는 HTTP protocol JSON RPC를 기반이며, POST전송을 필수로 한다.
+URL은 / 이며 Content-Type은 application/json이다.
+
+**Request(요청)**
 * method: method，String
 * params: parameters，Array
 * id: Request id, Integer
 
-**Response**
+**Response(응답)**
 * result: Json object，null for failure
 * error: Json object，null for success，non-null for failure
 1. code: error code
