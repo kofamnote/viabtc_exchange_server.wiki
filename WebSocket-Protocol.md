@@ -291,7 +291,7 @@ General error code:
 
 **Latest order list update**
 
-** 최신 주문 목록 업데이트 **
+**최신 주문 목록 업데이트**
 * method: `deals.update`
 * params: 
 1. market name
