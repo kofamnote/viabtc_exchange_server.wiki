@@ -22,6 +22,8 @@ API는 웹 소켓 프로토콜의 [JSON RPC]를 기반으로 합니다. 반복�
 * id: Request id, Integer
 
 **Notify**
+
+**알림**
 * method: method，String
 * params: parameters，Array
 * id: Null
