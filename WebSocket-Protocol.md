@@ -192,8 +192,6 @@ General error code:
 ## 시장 상태 API
 
 **Acquire market status**
-
-**시장 상태 취득**
 * method: `state.query`
 * params:
 1. market: market
@@ -213,23 +211,32 @@ General error code:
 ```
 
 **Market 24H status subscription**
+
+**마켓 24H 상태 구독**
 * method: `state.subscribe`
 * params: market list
 
 **Market 24H status notification**
+
+**마켓 24H 상태 알림**
 * method: `state.update`
 * params:
 1. market:
 2. result: same as query 
 
 **Cancel subscription**
+
+**구독 취소**
 * method: `state.unsubscribe`
 * params: none
 
 ## Market status in Today API
-## 오늘의 API 시장현황
+
+## 오늘의 시장현황 API
 
 **Acquire Market today status**
+
+**오늘 시장 상태**
 * method: `today.query`
 * params:
 1. market: market
