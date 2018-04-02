@@ -98,7 +98,7 @@ General error code:
 3. end: end time, Integer
 3. 끝: 끝 시간, Integer
 4. interval: interval, Integer
-4. 간격: 간격, Integer
+4. 사이: 사이, Integer
 * result:
 * 결과:
 
