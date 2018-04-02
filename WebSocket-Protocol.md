@@ -50,6 +50,7 @@ General error code:
 * 6: 인증 필요
 
 ## System API
+## 시스템 API
 
 **PING**
 * method: `server.ping`
@@ -86,6 +87,7 @@ General error code:
 3. tonce: timestamp，for milliseconds spent from Unix epoch to current time，and error between tonce and server time can not exceed plus or minus 60s
 
 ## Market API
+## 시장 API
 
 **Market inquiry**
 
@@ -150,6 +152,7 @@ General error code:
 * params: none
 
 ## Price API
+## 가격 API
 
 **Acquire latest price**
 * method: `price.query`
@@ -172,6 +175,7 @@ General error code:
 * params: none
 
 ## Market status API
+## 시장 상태 API
 
 **Acquire market status**
 * method: `state.query`
@@ -206,6 +210,7 @@ General error code:
 * params: none
 
 ## Market status in Today API
+## 오늘의 API 시장현황
 
 **Acquire Market today status**
 * method: `today.query`
@@ -239,6 +244,7 @@ General error code:
 * params: none
 
 ## Deal API
+## 거래 API
 
 **Acquire latest executed list**
 * method: `deals.query`
@@ -306,6 +312,7 @@ General error code:
 * params: none
 
 ## Order API (Authentication required before connection)
+## 주문 API (연결 전에 인증 필요)
 
 **Unexecuted order inquiry**
 * method: `order.query`
@@ -340,6 +347,7 @@ General error code:
 * params: none
 
 ## Asset API (Authentication required before connection)
+## 자산 API (연결 전에 인증 필요)
 
 **Asset inquiry**
 * method: `asset.query`
