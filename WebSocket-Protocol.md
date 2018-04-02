@@ -122,12 +122,16 @@ General error code:
 ```
 
 **Market subscription**
+
+**시장 구독**
 * method: `kline.subscribe`
 * params:
 1. market
 2. interval
 
 **Market notification**
+
+**시장 알림**
 * method: `kline.update`
 * params:
 
@@ -148,6 +152,8 @@ General error code:
 ```
 
 **Cancel subscription**
+
+**구독 취소**
 * method: `kline.unsubscribe`
 * params: none
 
@@ -155,22 +161,30 @@ General error code:
 ## 가격 API
 
 **Acquire latest price**
+
+**최신 가격 취득**
 * method: `price.query`
 * params:
 1. market: String, market name
 * result: String, price
 
 **Latest price subscription**
+
+**최신 가격 구독**
 * method: `price.subscribe`
 * params: market list
 
 **Latest market notification**
+
+**최신 시장 알림**
 * method: `price.update`
 * params:
 1. market: String
 2. price: String
 
 **Cancel subscription**
+
+**구독 취소**
 * method: `price.unsubscribe`
 * params: none
 
@@ -178,11 +192,14 @@ General error code:
 ## 시장 상태 API
 
 **Acquire market status**
+
+**시장 상태 취득**
 * method: `state.query`
 * params:
 1. market: market
 2. period: cycle period，Integer, e.g. 86400 for last 24 hours
 * result: 
+* 결과: 
 
 ```
 {
