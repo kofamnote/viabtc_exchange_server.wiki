@@ -87,13 +87,20 @@ General error code:
 ## Market API
 
 **Market inquiry**
+
+**시장 조사**
 * method: `kline.query`
 * params: 
 1. market: market name
+1. 시장: 시장 이름
 2. start: start time，Integer
+2. 시작: 시작 시간，Integer
 3. end: end time, Integer
+3. 끝: 끝 시간, Integer
 4. interval: interval, Integer
+4. 간격: 간격, Integer
 * result:
+* 결과:
 
 ```
 "result": [
