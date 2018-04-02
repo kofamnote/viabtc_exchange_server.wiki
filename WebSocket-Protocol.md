@@ -29,6 +29,8 @@ API는 웹 소켓 프로토콜의 [JSON RPC]를 기반으로 합니다. 반복�
 * id: Null
 
 General error code:
+
+일반적인 에러 코드:
 * 1: invalid argument
 * 2: internal error
 * 3: service unavailable
