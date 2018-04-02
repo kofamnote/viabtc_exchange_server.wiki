@@ -57,19 +57,27 @@ General error code:
 * example: `{"error": null, "result": "pong", "id": 1000}`
 
 **System time**
+
 **시스템 시간**
 * method: `server.time`
 * params: none
 * result: timestamp，Integer
+* 결과: timestamp，Integer
 * example: `{"error": null, "result": 1493285895, "id": 1000}`
+* 예: `{"error": null, "result": 1493285895, "id": 1000}`
 
 **ID verification Web**
+
+**ID 확인 웹**
 * method: `server.auth`
 * params:
 1. token: String
 2. source: String, source，e.g. "web", version number up to 30 bytes is required for applications
+2. source: String, source，e.g. "web", applications에서는 최대 30 바이트의 버전이 필요합니다.
 
 **ID verification Api**
+
+**ID 확인 Api**
 * method: `server.sign`
 * params:
 1. access_id: String
