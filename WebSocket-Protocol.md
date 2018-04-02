@@ -57,6 +57,7 @@ General error code:
 * example: `{"error": null, "result": "pong", "id": 1000}`
 
 **System time**
+**시스템 시간**
 * method: `server.time`
 * params: none
 * result: timestamp，Integer
