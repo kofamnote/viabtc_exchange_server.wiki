@@ -20,7 +20,9 @@ API는 웹 소켓 프로토콜의 [JSON RPC]를 기반으로 합니다. 반복�
 * error: Json object，null for success, non-null for failure
 * 에러: Json object，성공한 경우는 null, 실패한 경우는 non-null
 1. code: error code
+1. 코드: 에러 코드
 2. message: error message
+2. 메세지: 에러 메세지
 * id: Request id, Integer
 
 **Notify**
