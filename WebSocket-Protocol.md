@@ -32,11 +32,17 @@ General error code:
 
 일반적인 에러 코드:
 * 1: invalid argument
+* 1: 유효하지않은 argument
 * 2: internal error
+* 2: 내부 에러
 * 3: service unavailable
+* 3: 서비스를 사용할 수 없음
 * 4: method not found
+* 4: 메소드를 찾을 수 없음
 * 5: service timeout
+* 5: 서비스 제한시간
 * 6: require authentication
+* 6: 인증 필요
 
 ## System API
 
