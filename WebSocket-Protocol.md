@@ -13,6 +13,8 @@ API는 웹 소켓 프로토콜의 [JSON RPC]를 기반으로 합니다. 반복�
 * id: Request id, Integer
 
 **Response**
+
+**응답**
 * result: Json object，null for failure
 * error: Json object，null for success, non-null for failure
 1. code: error code
