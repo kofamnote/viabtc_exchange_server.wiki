@@ -161,8 +161,6 @@ General error code:
 ## 가격 API
 
 **Acquire latest price**
-
-**최신 가격 취득**
 * method: `price.query`
 * params:
 1. market: String, market name
@@ -195,6 +193,7 @@ General error code:
 * method: `state.query`
 * params:
 1. market: market
+1. 시장: 시장
 2. period: cycle period，Integer, e.g. 86400 for last 24 hours
 * result: 
 * 결과: 
@@ -241,6 +240,7 @@ General error code:
 * params:
 1. market: market
 * result: 
+* 결과: 
 
 ```
 {
@@ -254,16 +254,22 @@ General error code:
 ```
 
 **Market today status subscription**
+
+**시장 현황 구독**
 * method: `today.subscribe`
 * params: market list
 
 **Market Today status notification**
+
+**오늘 시장 상태 알림**
 * method: `today.update`
 * params:
 1. market:
 2. result: same as query 
 
 **Cancel subscription**
+
+**구독 취소**
 * method: `today.unsubscribe`
 * params: none
 
@@ -278,16 +284,24 @@ General error code:
 3. last_id: largest ID of last returned result
 
 **Latest order list subscription**
+
+**최신 주문 목록 구독**
 * method: `deals.subscribe`
 * params: market list
 
 **Latest order list update**
+
+** 최신 주문 목록 업데이트 **
 * method: `deals.update`
 * params: 
 1. market name
+1. 시장 이름
 2. order list
+2. 주문 목록
 
 **Cancel subscription**
+
+** 구독 취소 **
 * method: `deals.unsubscribe`
 * params: none
 
