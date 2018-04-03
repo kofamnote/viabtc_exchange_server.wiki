@@ -342,6 +342,7 @@ General error code:
 * method: `depth.update`
 * params:
 1. clean: Boolean, true: complete result，false: last returned updated result
+1. clean: Boolean, true: 완료 결과，false: 마지막으로 반환 된 업데이트 결과
 2. Same as depth.query，only return what's different from last result, asks 或 bids may not exist. amount == 0 for delete
 3. market name
 
@@ -359,6 +360,7 @@ General error code:
 2. offset: offset，Integer
 3. limit: limit，Integer
 * result: see HTTP protocol
+* 결과: HTTP 프로토콜 참조
 
 **Executed order inquiry**
 * method: `order.history`
@@ -371,16 +373,23 @@ General error code:
 6. side: side，0 for unlimited，1 for sell，2 for buy
 
 **Order subscription**
+
+**주문 구독**
 * method: `order.subscribe`
 * params: market list
 
 **Order notification**
+
+**주문 알림**
 * method: `order.update`
 * params:
 1. event: event type，Integer, 1: PUT, 2: UPDATE, 3: FINISH
 2. order: order detail，Object，see HTTP protocol
+2. 주문: 주문 세부사항，Object，HTTP 프로토콜 참조
 
 **Cancel subscription**
+
+**구독 취소**
 * method: `order.unsubscribe`
 * params: none
 
@@ -388,29 +397,42 @@ General error code:
 ## 자산 API (연결 전에 인증 필요)
 
 **Asset inquiry**
+
+**자산 문의**
 * method: `asset.query`
 * params: asset list, null for inquire all
 * result:
+* 결과:
 
 ```
 {"BTC": {"available": "1.10000000","freeze": "9.90000000"}}
 ```
 
 **Asset history**
+
+**자산 내역**
 * method: `asset.history`
 * params:
 1. asset: asset name, which can be null
+1. 자산: 자산 이름, null일 수 있음
 2. business: business，which can be null, use ',' to separate types
+2. 비즈니스: 비즈니스，null일 수 있음, 유형을 구분하는데 ','사용
 3. start_time: start time, 0 for unlimited，Integer
+3. start_time: 시작 시작, 무제한의 경우 0, 정수
 4. end_time: end time, 0 for unlimited, Integer
+4. end_time: 끝 시간, 무제한의 경우 0, 정수
 5. offset: offset，Integer
 6. limit: amount limit，Integer
 
 **Asset subscription**
+
+**자산 구독**
 * method: `asset.subscribe`
 * params: asset list
 
 **Asset notification**
+
+**자산 알림**
 * method: `asset.update`
 * params: 
 ```
@@ -418,5 +440,7 @@ General error code:
 ```
 
 **Cancel subscription**
+
+**구독 취소**
 * method: `asset.unsubscribe`
 * params: none
