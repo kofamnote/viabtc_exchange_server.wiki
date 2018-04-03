@@ -1,27 +1,49 @@
 ## 설계 목적
 
-1. Capacity of over 10 thousand transactions per second
-2. Support trading pairs between multiple currencies
-3. Distributed cluster architecture with high availability
+1. 초당 10,000개 이상의 처리 용량
+2. 여러 화폐간의 거래를 지원
+3. 고 가용성 분산형 클러스터 아키텍쳐
 
 
-## Technical selection
+## 기술 선택
 
-Typical Bitcoin exchanges use relational database for their trade matching machine. The advantage is that it can rapidly realize business logic and guarantee data accuracy and reliability using data-dependent index, transaction etc. mechanisms. But it would also invite problems to the database and result in poor performance. With the development of quantitative trading, an increasing number of orders are now processed systematically and most of them are high-frequency trading with large order quantity which requires high standard for transaction interface delay. When faced with these technical issues, mainstream exchanges are now aware that these traditional data-dependent database can no longer meet the growing demand of trading. In order to  break through the bottlenecks of database performance, we have chosen single process to avoid spending on database transactions and locks, and memory calculation to avoid spending on data persistence in return of significant performance improvement.
+일반적으로 비트코인거래는 관계형 데이터베이스를 사용하여 거래매칭 시스템을 구현한다.
+관계형 데이터베이스를 사용하는 이유는 데이터 의존 지수, 트랜잭션 등의 메커니즘을 사용하여
+비지니스 로직을 신속하게 구현하고 데이트 정확성과 안정성을 보장할 수 있다는 점이다. 
+하지만 데이터베이스의 문제로 성능이 저하될 수 있다.
+정량 거래의 개발과 함께 증가하는 주문이 현재 체계적으로 처리되고 있으며, 기존 시스템 대부분은 거래 인터페이스 지연에 대한
+높은 표준을 요구하는 대량 주문 수량을 가진 'high-frequency trading'이다.
+이러한 기술적 문제에 직면했을 때, 주된 거래는 이러한 전통적인 데이터 의존 데이터베이스가 
+더 이상 증가하는 거래 수요를 충족시킬 수 없다는 것을 알고 있다. 
+데이터베이스 트랜잭션 및 잠금에 대한 지연을 피하기 위해 단일 프로세스를 선택했다.
+또한, 메모리 계산을 통해 상당한 성능을 향상시키고 데이터 지속성에 대한 지연을 피할 수 있었다.
+이로 인해서 데이터 베이스 병목현상을 극복했다.
+ 
+기본적으로, 매칭 머신의 메커니즘은 간단하다. 
+즉, 시간별로 주문을 제출하고, 가격과 시간 효율성에 대한 선호도에 따라 거래를 매칭 하는 것이다. 
+사용자 잔액 변경은 거래 결과를 나타낸다. 
+사용자 예금과 인출도 계좌 잔액에 영향을 미치므로 최종 결과는 운용 로그와 동일해야 한다. 
+이는 기본적으로 데이터 복구를 위해 운영 로그에 의존하는 메모리 내 데이터베이스인 [AOF모드](https://docs.aws.amazon.com/ko_kr/AmazonElastiCache/latest/UserGuide/RedisAOF.html)와 매우 유사하다. 
+게다가 데이터 상태 슬라이스를 정기적으로 생성함으로써 일치하는 엔진이 슬라이스 데이터를 업로드한 다음 
+로그 데이터를 업로드하여 데이터 복구를 완료함으로써 서비스를 재시작하는 데 걸리는 기간을 단축합니다. 
 
-Fundamentally, the mechanism of a matching machine is simple: Submit orders by time, and match trading based on preferences of price and time efficiency. User balance change indicates the trading result. Since user deposit and withdrawal will also affect account balance, therefore, the final result should be identical to operational log. This is very similar to AOF mode of Redis, which essentially is an in-memory database that relies on operational logs for data recovery. Besides, by generating data state slices periodically, the matching engine can upload slice data and then log data to complete data recovery, hence reducing time of loading historical data to restart services.
+Redis의 벤치 마크 계산에 기초하여, 
+단일 쓰기 서버는 최대 10,000개 이상의 주문을 지원할 수 있습니다. 
+고가용성을 실현하는 일반적인 이점을 위해 일치하는 서비스를 사용하려면 한명의 마스터 멀티 슬레이브 클러스터가 필요하며, 
+우리의 경우에는 Zookeeper를 사용하여 클러스터를 관리한다.
+또한 데이터베이스는 주문 이력, 거래 내역, 자산 변경 이력 등의 비동기 영구 스토리지에 필요하다.
 
-Based on calculation of Benchmark of Redis, a single write server is fully capable of supporting up to 10,000+ orders. For the common benefit of achieving high availability, matching service requires one-master multi-slave cluster and in our case, we use Zookeeper to ensure its management. In addition, database is required for asynchronous persistent storage of order history, transaction history, asset change history etc.
 
-## Overall structure
+## 전체 구조
 
-* Basic system: Zookeeper, kafka, Redis Sentinel, MySQL cluster
-* Matching: One-master multi-slave, Read/Write Splitting
-* Market: Generate K-line data
-* Quantizer: Provide basic strategy trading for users
-* HTTP: Provide HTTP socket for built-in system
-* WEBSOCKET: Provide WEBSOCKET for users
+* 기본 시스템: Zookeeper, kafka, Redis Sentinel, MySQL cluster
+* 매칭: 단일 마스터 - 다중 슬레이브 읽기/쓰기 분할
+* 마켓: K-line 데이터 생성
+* 양자화: 유저를 위한 기본 전략 거래를 제공
+* HTTP: 내장되어있는 HTTP소켓을 제공
+* WEBSOCKET: 유저를 위한 WEBSOCKET 제공
 
-## Goal of phrase 1:
 
- Implement single-instance matching services regardless of high availability
+## 목표 1:
+
+고 가용성에 관계없이 한 가지 인스턴스로 매칭하는 서비스를 구현
